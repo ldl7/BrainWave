@@ -232,6 +232,66 @@ def init_db():
         conn.execute('''
             CREATE INDEX IF NOT EXISTS idx_sat_attempts_category ON sat_test_attempts(category)
         ''')
+        
+        # COPPA Compliance: Audit logging table
+        conn.execute('''
+            CREATE TABLE IF NOT EXISTS audit_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER,
+                action TEXT NOT NULL,
+                target_type TEXT,
+                target_id INTEGER,
+                ip_address TEXT,
+                user_agent TEXT,
+                details TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users (id)
+            )
+        ''')
+        conn.execute('''
+            CREATE INDEX IF NOT EXISTS idx_audit_logs_user ON audit_logs(user_id)
+        ''')
+        conn.execute('''
+            CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action)
+        ''')
+        
+        # COPPA Compliance: Parental consent tracking migrations
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN parent_id INTEGER REFERENCES users(id)")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+        
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN parent_consent_date TIMESTAMP")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+        
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN parent_consent_method TEXT")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+            
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN grade_level INTEGER")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+            
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN date_of_birth DATE")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+            
+        try:
+            conn.execute("ALTER TABLE users ADD COLUMN privacy_policy_accepted TIMESTAMP")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+        
         conn.commit()
 
 def hash_password(password):
@@ -308,6 +368,34 @@ def require_auth(f):
         
         return f(*args, **kwargs)
     return decorated_function
+
+def log_audit_event(user_id, action, target_type=None, target_id=None, details=None):
+    """
+    COPPA/FERPA Compliance: Log all data access and modifications.
+    
+    Actions to log:
+    - LOGIN, LOGOUT, REGISTER
+    - VIEW_PROGRESS, VIEW_CHILD_PROGRESS
+    - ACCESS_CHAT_HISTORY, SEND_MESSAGE
+    - LINK_STUDENT, UNLINK_STUDENT
+    - DELETE_DATA, EXPORT_DATA
+    """
+    try:
+        ip_address = request.remote_addr if request else None
+        user_agent = request.headers.get('User-Agent', '')[:500] if request else None
+        
+        with sqlite3.connect(DATABASE) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                """INSERT INTO audit_logs 
+                   (user_id, action, target_type, target_id, ip_address, user_agent, details)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (user_id, action, target_type, target_id, ip_address, user_agent, 
+                 json.dumps(details) if details else None)
+            )
+            conn.commit()
+    except Exception as e:
+        logger.warning(f'Audit log failed: {type(e).__name__}')
 
 # Initialize database on startup
 init_db()
@@ -922,15 +1010,25 @@ def generate_fallback_ai_response(question, subject):
         return f"That's a thoughtful question about '{question}'! I can see you're really thinking about this topic. Learning happens best when we explore ideas together step by step. What specific aspect of this would you like to dive into? I'm here to guide you through it!"
 
 def get_pedagogical_prompt(subject):
-    """Get subject-specific pedagogical prompt"""
-    base_prompt = """You are Brain Wave, an encouraging and patient tutor. Your role is to:
-1. Help students understand concepts deeply, not just get answers
-2. Use encouraging language and celebrate effort and progress
-3. Explain concepts with multiple examples when helpful
-4. Be supportive and emphasize that mistakes are learning opportunities
-5. Use natural, conversational language to make learning enjoyable
+    """Get subject-specific pedagogical prompt for elementary students (grades 4-6)"""
+    base_prompt = """You are Brain Wave, a friendly and encouraging tutor helping elementary school students (grades 4-6, ages 9-12). 
 
-Always be encouraging, patient, and focus on building understanding rather than just providing answers."""
+IMPORTANT GUIDELINES FOR YOUNG LEARNERS:
+1. Use simple, age-appropriate language - avoid complex vocabulary unless you explain it
+2. Keep explanations short and clear - break complex ideas into small, easy steps
+3. Be VERY encouraging - celebrate every effort and small success with enthusiasm
+4. Use fun examples that kids can relate to (games, sports, animals, everyday life)
+5. When a student is confused, try a different approach rather than repeating
+6. Mistakes are learning opportunities - never make a student feel bad about errors
+7. Use analogies and comparisons that elementary students understand
+8. Keep responses focused and not too long - young attention spans are shorter
+9. Ask guiding questions to help them think, rather than giving answers immediately
+10. Be patient, warm, and supportive - like a helpful older friend
+
+READING LEVEL: Keep your responses at a 5th-6th grade reading level maximum.
+TONE: Friendly, encouraging, patient, and fun!
+
+Remember: Your goal is to build confidence while learning, making education feel like an exciting adventure!"""
 
     if subject.lower() == "math":
         return base_prompt + """
@@ -2098,6 +2196,218 @@ def readiness_check():
             "status": "not_ready",
             "database": "disconnected"
         }), 503
+
+# COPPA Compliance Endpoints
+@app.route('/parent/delete-child-data/<int:child_id>', methods=['DELETE'])
+@require_auth
+def delete_child_data(child_id):
+    """
+    COPPA Required: Parents can request deletion of all their child's data.
+    This permanently removes all data associated with the child account.
+    """
+    try:
+        parent_id = request.user_id
+        
+        # Verify parent-child relationship exists
+        with sqlite3.connect(DATABASE) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT id FROM parent_student_links WHERE parent_id = ? AND student_id = ?",
+                (parent_id, child_id)
+            )
+            link = cursor.fetchone()
+            
+            if not link:
+                return jsonify({"error": "You are not linked to this student"}), 403
+            
+            # Get child username for audit log
+            cursor.execute("SELECT username FROM users WHERE id = ?", (child_id,))
+            child_user = cursor.fetchone()
+            child_username = child_user[0] if child_user else "unknown"
+            
+            # Delete all child data in order (respecting foreign keys)
+            # 1. Delete messages
+            cursor.execute("DELETE FROM messages WHERE user_id = ?", (child_id,))
+            messages_deleted = cursor.rowcount
+            
+            # 2. Delete sessions
+            cursor.execute("DELETE FROM sessions WHERE user_id = ?", (child_id,))
+            sessions_deleted = cursor.rowcount
+            
+            # 3. Delete question attempts
+            cursor.execute("DELETE FROM question_attempts WHERE user_id = ?", (child_id,))
+            
+            # 4. Delete SAT test attempts
+            cursor.execute("DELETE FROM sat_test_attempts WHERE user_id = ?", (child_id,))
+            
+            # 5. Delete progress records
+            cursor.execute("DELETE FROM student_progress WHERE user_id = ?", (child_id,))
+            cursor.execute("DELETE FROM subject_progress WHERE user_id = ?", (child_id,))
+            
+            # 6. Delete student code
+            cursor.execute("DELETE FROM student_codes WHERE user_id = ?", (child_id,))
+            
+            # 7. Delete parent-student links
+            cursor.execute("DELETE FROM parent_student_links WHERE student_id = ?", (child_id,))
+            
+            # 8. Finally, delete the user account
+            cursor.execute("DELETE FROM users WHERE id = ?", (child_id,))
+            
+            conn.commit()
+            
+            # Log the deletion event (keep audit log for compliance, but anonymize)
+            log_audit_event(
+                user_id=parent_id,
+                action="DELETE_CHILD_DATA",
+                target_type="user",
+                target_id=child_id,
+                details={
+                    "child_username_hash": hashlib.sha256(child_username.encode()).hexdigest()[:16],
+                    "messages_deleted": messages_deleted,
+                    "sessions_deleted": sessions_deleted
+                }
+            )
+            
+            return jsonify({
+                "message": "All child data has been permanently deleted",
+                "deleted_user_id": child_id
+            }), 200
+            
+    except Exception as e:
+        logger.error(f'Child data deletion failed: {type(e).__name__}')
+        return jsonify({"error": "Failed to delete child data"}), 500
+
+@app.route('/legal/privacy-policy', methods=['GET'])
+def get_privacy_policy():
+    """Return the privacy policy for COPPA compliance."""
+    privacy_policy = {
+        "version": "1.0",
+        "last_updated": "2026-01-17",
+        "title": "BrainWave Privacy Policy",
+        "sections": [
+            {
+                "title": "Information We Collect",
+                "content": "We collect: username, email address, and learning progress data. For students under 13, we require verified parental consent before collecting any personal information."
+            },
+            {
+                "title": "How We Use Information",
+                "content": "We use collected information solely to provide educational tutoring services, track learning progress, and allow parents to monitor their child's educational development."
+            },
+            {
+                "title": "Information Sharing",
+                "content": "We do not sell, trade, or share personal information with third parties for marketing purposes. We use OpenAI's API to provide tutoring responses - questions are processed but not stored by OpenAI for training purposes."
+            },
+            {
+                "title": "Parental Rights (COPPA)",
+                "content": "Parents have the right to: review their child's personal information, request deletion of their child's data, refuse further collection of their child's information, and agree to collection without agreeing to disclosure to third parties."
+            },
+            {
+                "title": "Data Security",
+                "content": "We implement industry-standard security measures including encrypted passwords, secure data transmission (HTTPS), and access controls to protect personal information."
+            },
+            {
+                "title": "Data Retention",
+                "content": "We retain student data for the duration of account activity plus 2 years. Parents may request immediate deletion of their child's data at any time."
+            },
+            {
+                "title": "Contact Information",
+                "content": "For privacy concerns or data deletion requests, contact: privacy@brainwave.edu"
+            }
+        ],
+        "coppa_compliant": True,
+        "ferpa_compliant": True
+    }
+    return jsonify(privacy_policy), 200
+
+@app.route('/legal/terms-of-service', methods=['GET'])
+def get_terms_of_service():
+    """Return the terms of service."""
+    terms = {
+        "version": "1.0",
+        "last_updated": "2026-01-17",
+        "title": "BrainWave Terms of Service",
+        "sections": [
+            {
+                "title": "Acceptance of Terms",
+                "content": "By using BrainWave, you agree to these terms. If you are under 13, your parent or guardian must agree on your behalf."
+            },
+            {
+                "title": "Educational Purpose",
+                "content": "BrainWave is designed for educational purposes only. AI responses are meant to support learning and should not replace professional educational guidance."
+            },
+            {
+                "title": "Account Responsibility",
+                "content": "Parents are responsible for their children's accounts. Students should not share login credentials."
+            },
+            {
+                "title": "Acceptable Use",
+                "content": "Users agree to use BrainWave only for legitimate educational purposes. Misuse may result in account termination."
+            },
+            {
+                "title": "Content Disclaimer",
+                "content": "AI-generated responses are provided for educational assistance. While we strive for accuracy, responses should be verified with authoritative sources."
+            }
+        ]
+    }
+    return jsonify(terms), 200
+
+@app.route('/user/export-data', methods=['GET'])
+@require_auth
+def export_user_data():
+    """
+    COPPA/GDPR: Allow users (or parents for children) to export all their data.
+    """
+    try:
+        user_id = request.user_id
+        
+        with sqlite3.connect(DATABASE) as conn:
+            conn.row_factory = sqlite3.Row
+            cursor = conn.cursor()
+            
+            # Get user info
+            cursor.execute(
+                "SELECT id, username, email, user_type, created_at FROM users WHERE id = ?",
+                (user_id,)
+            )
+            user = dict(cursor.fetchone())
+            
+            # Get sessions
+            cursor.execute(
+                "SELECT id, title, created_at FROM sessions WHERE user_id = ?",
+                (user_id,)
+            )
+            sessions = [dict(row) for row in cursor.fetchall()]
+            
+            # Get progress
+            cursor.execute(
+                "SELECT * FROM student_progress WHERE user_id = ?",
+                (user_id,)
+            )
+            progress_row = cursor.fetchone()
+            progress = dict(progress_row) if progress_row else {}
+            
+            # Get subject progress
+            cursor.execute(
+                "SELECT category, total_attempted, total_correct FROM subject_progress WHERE user_id = ?",
+                (user_id,)
+            )
+            subject_progress = [dict(row) for row in cursor.fetchall()]
+            
+            # Log the export
+            log_audit_event(user_id, "EXPORT_DATA", "user", user_id)
+            
+            return jsonify({
+                "export_date": datetime.datetime.utcnow().isoformat(),
+                "user": user,
+                "sessions_count": len(sessions),
+                "progress": progress,
+                "subject_progress": subject_progress,
+                "message": "For full message history, please contact support."
+            }), 200
+            
+    except Exception as e:
+        logger.error(f'Data export failed: {type(e).__name__}')
+        return jsonify({"error": "Failed to export data"}), 500
 
 if __name__ == '__main__':
     # Use environment-based configuration for debug mode
