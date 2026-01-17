@@ -1,0 +1,238 @@
+.link-student-prompt {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.prompt-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  min-width: 400px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.prompt-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.prompt-header h1 {
+  margin: 0 0 8px;
+  color: #333;
+  font-size: 28px;
+}
+
+.prompt-header p {
+  margin: 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.linked-students {
+  background: #e8f5e9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.linked-students h3 {
+  margin: 0 0 12px;
+  color: #2e7d32;
+  font-size: 14px;
+}
+
+.linked-students ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.linked-students li {
+  color: #2e7d32;
+  font-size: 16px;
+  padding: 4px 0;
+}
+
+.link-form {
+  margin-bottom: 24px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.input-group small {
+  display: block;
+  margin-top: 8px;
+  color: #999;
+  font-size: 13px;
+}
+
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.link-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+.link-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.link-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.prompt-actions {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.continue-btn {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.continue-btn:hover {
+  background: #219a52;
+}
+
+.skip-btn {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.skip-btn:hover {
+  color: #666;
+}
+
+.help-text {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Dark Mode */
+.dark-mode .prompt-card {
+  background: #2c3e50;
+}
+
+.dark-mode .prompt-header h1 {
+  color: #ecf0f1;
+}
+
+.dark-mode .prompt-header p {
+  color: #bdc3c7;
+}
+
+.dark-mode .input-group label {
+  color: #ecf0f1;
+}
+
+.dark-mode .input-group input {
+  background: #34495e;
+  border-color: #4a5568;
+  color: #ecf0f1;
+}
+
+.dark-mode .input-group small {
+  color: #95a5a6;
+}
+
+.dark-mode .help-text {
+  color: #95a5a6;
+}
+
+.dark-mode .link-student-prompt {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.dark-mode .linked-students {
+  background: #1e4620;
+}
+
+.dark-mode .linked-students h3,
+.dark-mode .linked-students li {
+  color: #81c784;
+}
+
+.dark-mode .error-message {
+  background: #4a2c2c;
+  color: #e57373;
+}
+
+.dark-mode .skip-btn {
+  color: #7f8c8d;
+}
+
+.dark-mode .skip-btn:hover {
+  color: #bdc3c7;
+}
+
+/* Responsive - allow card to shrink on very small screens */
+@media (max-width: 480px) {
+  .prompt-card {
+    min-width: unset;
+    padding: 24px;
+  }
+}

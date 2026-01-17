@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install qrcode library
+RUN pip install qrcode[pil] --no-cache-dir
+
+# Copy the QR generation script
+COPY generate_local_qr.py .
+
+# Run the script with the specified port (default: 5000)
+ENTRYPOINT ["python", "generate_local_qr.py", "--port"]
+CMD ["5000"]

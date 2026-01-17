@@ -1,0 +1,33 @@
+2025-10-24 16:19:42,306 - __main__ - INFO - Starting batch evaluation...
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p1 - Weighted Score: 2.0
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p2 - Weighted Score: 2.25
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p3 - Weighted Score: 2.75
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p4 - Weighted Score: 3.0
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p5 - Weighted Score: 2.75
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p6 - Weighted Score: 4.0
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p7 - Weighted Score: 2.25
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p8 - Weighted Score: 4.0
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p9 - Weighted Score: 1.5
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p10 - Weighted Score: 4.0
+2025-10-24 16:19:42,307 - __main__ - INFO - Evaluated prompt p11 - Weighted Score: 2.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p12 - Weighted Score: 2.0
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p13 - Weighted Score: 2.25
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p14 - Weighted Score: 2.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p15 - Weighted Score: 3.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p16 - Weighted Score: 3.0
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p17 - Weighted Score: 3.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p18 - Weighted Score: 4.0
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p19 - Weighted Score: 2.25
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p20 - Weighted Score: 4.0
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p21 - Weighted Score: 2.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p22 - Weighted Score: 3.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p23 - Weighted Score: 2.5
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p24 - Weighted Score: 3.0
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p25 - Weighted Score: 3.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p26 - Weighted Score: 3.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p27 - Weighted Score: 3.75
+2025-10-24 16:19:42,308 - __main__ - INFO - Evaluated prompt p28 - Weighted Score: 2.0
+2025-10-24 16:19:42,309 - __main__ - INFO - Evaluated prompt p29 - Weighted Score: 2.5
+2025-10-24 16:19:42,309 - __main__ - INFO - Evaluated prompt p30 - Weighted Score: 3.0
+2025-10-24 16:19:42,447 - __main__ - INFO - Spreadsheet saved to results\evaluation_results.xlsx
+2025-10-24 16:19:42,452 - __main__ - INFO - Summary report saved to results\summary_report.md

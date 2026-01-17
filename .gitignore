@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# VS Code (allow specific config files)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Flask/Web development
+instance/
+.webassets-cache
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Security/Certificates
+*.pem
+*.p12
+*.crt
+*.key
+
+# Local development
+*.local
+
+# Conflicting app/ directory (use app.py instead)
+app/
+
+# Development and Testing Files
+tests/
+conftest.py
+*.json
+!package.json
+!package-lock.json
+!manifest.json
+!sat_questions.json
+
+# Development Scripts and Utilities
+check_*.py
+app_with_auth.py
+install-and-run-tests.bat
+
+# Development Data and Artifacts
+data/
+database/
+batch_evaluation/
+
+# IDE and Workflow Files
+.windsurf/
+.vscode/
+.idea/

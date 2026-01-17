@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install qrcode library
+RUN pip install qrcode[pil] --no-cache-dir
+
+# Copy the QR generation script
+COPY generate_qr.py .
+
+# Run the script
+CMD ["python", "generate_qr.py"]

@@ -1,0 +1,621 @@
+.parent-dashboard {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 24px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 0 10px;
+}
+
+.header-title h1 {
+  color: white;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.header-title p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-2px);
+}
+
+.add-student-btn {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.add-student-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.error-banner {
+  background: #e74c3c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Add Student Modal */
+.add-student-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3 {
+  margin: 0 0 8px;
+  color: #333;
+  font-size: 22px;
+}
+
+.modal-content > p {
+  margin: 0 0 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.modal-content input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions .link-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+.modal-actions .link-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.modal-actions .link-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-actions .cancel-btn {
+  background: #f0f0f0;
+  color: #666;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.modal-content .hint {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+}
+
+/* Main Content */
+.students-content {
+  flex: 1;
+}
+
+/* Empty State */
+.no-students {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.empty-state {
+  text-align: center;
+  color: white;
+  padding: 40px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.empty-state h2 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+.empty-state p {
+  margin: 0 0 24px;
+  opacity: 0.9;
+  font-size: 16px;
+}
+
+.add-first-btn {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.add-first-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Student Cards Container */
+.student-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Floating Student Card */
+.student-floating-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.student-avatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.student-info h2 {
+  margin: 0;
+  color: #333;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.student-info p {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.unlink-btn {
+  background: #fee;
+  color: #e74c3c;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.unlink-btn:hover {
+  background: #e74c3c;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Summary Row */
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-chip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #333;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.summary-chip.primary {
+  background: #111827;
+  color: white;
+}
+
+.summary-chip.subtle {
+  background: #f9fafb;
+  color: #6b7280;
+}
+
+.summary-label {
+  opacity: 0.8;
+}
+
+.summary-value {
+  font-weight: 700;
+}
+
+/* Subject Gauges Grid */
+.subject-gauges-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .subject-gauges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .subject-gauges-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Subject Gauge Card */
+.subject-gauge-card {
+  background: #fafafa;
+  border-radius: 16px;
+  padding: 20px 16px 16px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.subject-gauge-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gauge-ring {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.gauge-ring__outer {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 1.2s ease-out;
+}
+
+.gauge-ring__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: white;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.gauge-text .gauge-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.gauge-text .gauge-subline {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Areas to Improve */
+.areas-to-improve {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  margin-bottom: 16px;
+}
+
+.areas-to-improve h3 {
+  margin: 0 0 12px;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.improvement-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.improvement-tag {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* Card Footer */
+.card-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #9ca3af;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: white;
+  font-size: 18px;
+}
+
+/* Dark Mode */
+.dark-mode .parent-dashboard {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.dark-mode .student-card {
+  background: #2c3e50;
+}
+
+.dark-mode .student-header {
+  border-bottom-color: #34495e;
+}
+
+.dark-mode .student-header h2 {
+  color: #ecf0f1;
+}
+
+.dark-mode .progress-ring-bg {
+  stroke: #34495e;
+}
+
+.dark-mode .progress-text .percentage {
+  color: #ecf0f1;
+}
+
+.dark-mode .progress-text .label {
+  color: #bdc3c7;
+}
+
+.dark-mode .stats-summary {
+  color: #bdc3c7;
+}
+
+.dark-mode .subject-progress h3,
+.dark-mode .areas-to-improve h3 {
+  color: #ecf0f1;
+}
+
+.dark-mode .subject-name {
+  color: #ecf0f1;
+}
+
+.dark-mode .subject-stats {
+  color: #bdc3c7;
+}
+
+.dark-mode .subject-bar-container {
+  background: #34495e;
+}
+
+.dark-mode .subject-percentage {
+  color: #ecf0f1;
+}
+
+.dark-mode .no-progress {
+  background: #34495e;
+  color: #bdc3c7;
+}
+
+.dark-mode .areas-to-improve {
+  border-top-color: #34495e;
+}
+
+.dark-mode .add-student-form {
+  background: #2c3e50;
+}
+
+.dark-mode .add-student-form h3 {
+  color: #ecf0f1;
+}
+
+.dark-mode .add-student-form p {
+  color: #bdc3c7;
+}
+
+.dark-mode .add-student-form input {
+  background: #34495e;
+  border-color: #4a5568;
+  color: #ecf0f1;
+}
+
+/* Dark mode for floating card structure */
+.dark-mode .student-floating-card {
+  background: #2c3e50;
+}
+
+.dark-mode .student-info h2 {
+  color: #ecf0f1;
+}
+
+.dark-mode .student-info p {
+  color: #bdc3c7;
+}
+
+.dark-mode .summary-chip {
+  background: #34495e;
+  color: #ecf0f1;
+}
+
+.dark-mode .summary-chip.primary {
+  background: #1e3a5f;
+  color: white;
+}
+
+.dark-mode .summary-chip.subtle {
+  background: #3d4f5f;
+  color: #bdc3c7;
+}
+
+.dark-mode .subject-gauge-card {
+  background: #34495e;
+}
+
+.dark-mode .gauge-ring__inner {
+  background: #2c3e50;
+}
+
+.dark-mode .gauge-text .gauge-name {
+  color: #ecf0f1;
+}
+
+.dark-mode .gauge-text .gauge-subline {
+  color: #95a5a6;
+}
+
+.dark-mode .card-footer {
+  color: #7f8c8d;
+  border-top-color: #34495e;
+}
+
+.dark-mode .modal-content {
+  background: #2c3e50;
+}
+
+.dark-mode .modal-content h3 {
+  color: #ecf0f1;
+}
+
+.dark-mode .modal-content > p {
+  color: #bdc3c7;
+}
+
+.dark-mode .modal-content input {
+  background: #34495e;
+  border-color: #4a5568;
+  color: #ecf0f1;
+}
+
+.dark-mode .modal-content .hint {
+  color: #7f8c8d;
+}
+
+.dark-mode .modal-actions .cancel-btn {
+  background: #34495e;
+  color: #bdc3c7;
+}
+
+.dark-mode .improvement-tag {
+  background: #4a2c2c;
+  color: #e57373;
+}

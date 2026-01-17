@@ -1,0 +1,469 @@
+=============================================================================
+BRAIN WAVE - CAPSTONE FINAL REPORT OUTLINE
+CS491 Capstone - Fall 2025 - NJIT
+=============================================================================
+
+NOTE: Each chapter must have ONE single author (no collaboration on chapters).
+Each chapter should average ~3 pages. Quality over quantity.
+Author name must appear in the FOOTER of every page of their chapter.
+
+=============================================================================
+TITLE PAGE
+=============================================================================
+- Title: Brain Wave -I-Powered SAT Tutoring Platform
+- Sponsor: Self-Directed Project
+- Team Members:
+  * Leonel Lourenco - Project Manager, Content Specialist (Contributing)
+  * Basit Ali - Systems Prompt Engineer (Contributing)
+  * Meekat Hadi - Backend Engineer (Contributing)
+  * Raymond Holte - Frontend Engineer (Contributing)
+  * [5th Team Member - TBD] (Contributing)
+- Course: CS491 Capstone, Section [TBD]
+- Instructor: Professor Eljabiri
+- Date: December 2025
+
+=============================================================================
+CHAPTER 1: INTRODUCTION
+Author: [Leonel Lourenco]
+Target: ~3 pages
+=============================================================================
+
+1.1 PROJECT BACKGROUND
+-----------------------------------------------------------------------------
+- Context: SAT preparation market and accessibility challenges
+- Current state: Students rely on expensive tutors or generic prep materials
+- Pain points:
+  * 65% of students need extra help outside class
+  * 78% of parents want more visibility into learning
+  * Learning doesn't stop at 3pm - need 24/7 access
+  * One-size-fits-all approaches leave students behind or unchallenged
+- Business stakes: SAT scores impact college admissions; tutoring market is large but inaccessible
+
+1.2 PROBLEM DEFINITION
+-----------------------------------------------------------------------------
+- Gap statement: No affordable, personalized, 24/7 SAT tutoring solution with parent oversight
+- Constraints:
+  * COPPA compliance requirements for student data privacy
+  * OpenAI API rate limits and costs
+  * Development limited to localhost (no production deployment)
+- Threats/Risks:
+  * AI hallucination/incorrect answers
+  * Data privacy concerns with minors
+  * Dependency on third-party API (OpenAI)
+
+1.3 GLOSSARY OF TERMS
+-----------------------------------------------------------------------------
+- SAT: Scholastic Assessment Test
+- AI: Artificial Intelligence
+- GPT-4: Generative Pre-trained Transformer 4 (OpenAI's large language model)
+- JWT: JSON Web Token (authentication mechanism)
+- COPPA: Children's Online Privacy Protection Act
+- API: Application Programming Interface
+- ERD: Entity Relationship Diagram
+- MVP: Minimum Viable Product
+- FDD: Feature-Driven Development
+
+1.4 ITERATION / REVISION UPDATES
+-----------------------------------------------------------------------------
+- Methodology: Scrum
+- Sprint Timeline:
+  * Sprint 2 (Oct 16): Create evaluation rubric, first demo, mentor feedback
+  * Sprint 3 (Oct 23): Batch run items with rubric, dry-run queries, log failures
+  * Sprint 4 (Oct 30): Audit explanations, rewrite weakest items, update few-shots
+  * Sprint 5 (Nov 6-13): Showcase scripts, failure demos, guardrails, final presentation
+- Key revisions made during development:
+  * Shifted priority from AI chat to progress tracking
+  * Added image upload feature mid-project
+  * Refined parent dashboard based on user feedback
+
+=============================================================================
+CHAPTER 2: PROJECT MANAGEMENT
+Author: [Basit Ali]
+Target: ~3 pages
+=============================================================================
+
+2.1 TASK ANALYSIS
+-----------------------------------------------------------------------------
+- Dependencies: Backend auth must precede frontend integration; AI prompts must precede batch testing
+- Critical path: Database schema → API endpoints → Frontend integration → AI tuning
+- Sequencing rationale: Build foundation first, then layer features, then polish with testing
+- Task prioritization logic and justification
+
+2.2 ROLES
+-----------------------------------------------------------------------------
+| Name             | Role                               | Key Deliverables                     |
+|------------------|------------------------------------|--------------------------------------|
+| Leonel Lourenco  | Project Manager, Content Specialist| Sprint planning, SAT content, demos  |
+| Basit Ali        | Systems Prompt Engineer            | AI prompts, guardrails, few-shots    |
+| Meekat Hadi      | Backend Engineer                   | Flask API, database, authentication  |
+| Raymond Holte    | Frontend Engineer                  | React UI, progress dashboards        |
+| [5th Member]     | [Role TBD]                         | [Deliverables TBD]                   |
+
+2.3 WBS / GANTT
+-----------------------------------------------------------------------------
+- Work Breakdown Structure:
+  * Phase 1: Planning & Requirements
+  * Phase 2: Architecture & Design
+  * Phase 3: Backend Development (auth, API, database)
+  * Phase 4: Frontend Development (UI, dashboards)
+  * Phase 5: AI Integration (OpenAI, prompts, guardrails)
+  * Phase 6: Testing & Evaluation
+  * Phase 7: Documentation & Presentation
+- Gantt Chart: Reference Notion roadmap (include screenshot/export)
+- Key milestones:
+  * Oct 16: First demo and mentor feedback
+  * Oct 23: Dry-run queries, log failures
+  * Oct 30: Audit and rewrite explanations
+  * Nov 6: Showcase scripts and guardrails
+  * Nov 13: Final presentation and demo
+
+2.4 RISK IDENTIFICATION AND MANAGEMENT
+-----------------------------------------------------------------------------
+| Risk                        | Likelihood | Impact | Mitigation Strategy                     |
+|-----------------------------|------------|--------|------------------------------------------|
+| COPPA compliance issues     | Medium     | High   | Research requirements, limit data collection |
+| OpenAI API rate limits      | Medium     | Medium | Implement caching, context limits        |
+| AI hallucination/errors     | High       | Medium | Guardrails, few-shot examples, rubrics   |
+| Layout/flow design disputes | Medium     | Low    | User interviews, iterative prototyping   |
+| Team availability           | Low        | Medium | Clear role ownership, async communication|
+
+=============================================================================
+CHAPTER 3: DEFINE
+Author: [Meekat Hadi]
+Target: ~3 pages
+=============================================================================
+
+3.1 STAKEHOLDERS
+-----------------------------------------------------------------------------
+| Stakeholder      | Role             | Interest                          | Influence |
+|------------------|------------------|-----------------------------------|-----------|
+| Students         | Primary user     | SAT prep, personalized help       | High      |
+| Parents          | Secondary user   | Monitor child's progress          | High      |
+| Professor        | Evaluator        | Project quality, learning outcomes| High      |
+| Development Team | Builders         | Successful implementation         | High      |
+
+3.2 REQUIREMENTS GATHERING
+-----------------------------------------------------------------------------
+- Methods used:
+  * User interviews with students about functionality and interest
+  * User interviews with parents about oversight needs and interest
+  * Observation of existing SAT prep tools (Khan Academy, Princeton Review, etc.)
+  * Weekly team meetings and mentor feedback sessions
+- Key findings from interviews:
+  * Students want quick, accurate answers without judgment
+  * Parents want visibility without being intrusive
+  * Both groups value progress tracking over raw chat features
+
+3.3 PROJECT SCOPE
+-----------------------------------------------------------------------------
+- In-scope:
+  * AI-powered chat tutor for SAT subjects (Math, Reading, Grammar)
+  * Student and parent account types
+  * Progress tracking with visual dashboards
+  * Image upload for homework help
+  * Docker containerization for local deployment
+- Out-of-scope:
+  * Payment processing
+  * Mobile application
+  * Production website deployment (kept to localhost)
+  * Real-time collaboration features
+- Assumptions:
+  * Users have modern web browser
+  * OpenAI API remains available and affordable
+  * SQLite sufficient for prototype scale
+
+3.4 FDD REQUIREMENT GROUPING
+-----------------------------------------------------------------------------
+- Feature Set 1: User Authentication
+  * F1.1: Student registration/login
+  * F1.2: Parent registration/login
+  * F1.3: JWT token management
+- Feature Set 2: AI Tutoring
+  * F2.1: Chat interface
+  * F2.2: Context memory (last 5 messages)
+  * F2.3: Subject detection
+  * F2.4: Image recognition/upload
+- Feature Set 3: Progress Tracking
+  * F3.1: Record question attempts
+  * F3.2: Calculate percentages by subject
+  * F3.3: Visual dashboards with gauges
+- Feature Set 4: Parent Features
+  * F4.1: Student linking via codes
+  * F4.2: Multi-child progress view
+  * F4.3: Per-subject breakdown
+
+3.5 USE CASE DIAGRAMS
+-----------------------------------------------------------------------------
+- Use Case 1: Student asks question
+  * Actor: Student
+  * Flow: Login → Create session → Type/upload question → Receive AI response → View in history
+- Use Case 2: Parent monitors progress
+  * Actor: Parent
+  * Flow: Login → Enter student code → Link account → View dashboard → See per-subject stats
+- Use Case 3: Image-based homework help
+  * Actor: Student
+  * Flow: Login → Click upload → Select image → Preview → Send → Receive analysis
+- (Include UML use case diagrams)
+
+=============================================================================
+CHAPTER 4: DESIGN
+Author: [Raymond Holte]
+Target: ~3 pages
+=============================================================================
+
+4.1 ER DIAGRAM
+-----------------------------------------------------------------------------
+- Database Tables:
+  * users (id, username, email, password_hash, user_type, created_at)
+  * sessions (id, user_id, title, created_at)
+  * messages (id, session_id, user_id, question, answer, subject, image_data, created_at)
+  * question_attempts (id, user_id, session_id, subject, question, answer, is_correct, attempt_number, created_at)
+  * student_progress (id, user_id, math_total, math_correct, reading_total, reading_correct, grammar_total, grammar_correct, total_sessions, last_updated)
+  * parent_student_links (id, parent_id, student_id, created_at)
+  * student_codes (id, user_id, code, created_at)
+  * sat_test_attempts (id, user_id, question_id, category, question_text, selected_answer, correct_answer, is_correct, explanation, created_at)
+  * subject_progress (id, user_id, category, total_attempted, total_correct, last_updated)
+- Relationships:
+  * users 1:N sessions
+  * sessions 1:N messages
+  * users 1:N question_attempts
+  * users 1:1 student_progress
+  * users (parent) N:M users (student) via parent_student_links
+- (Include ERD diagram image)
+
+4.2 CLASS / NETWORK DIAGRAMS
+-----------------------------------------------------------------------------
+- System Architecture (Three-tier):
+  * Presentation Layer: React.js frontend (served by Nginx)
+  * Application Layer: Python/Flask REST API
+  * Data Layer: SQLite database
+  * External Service: OpenAI GPT-4 API
+- Data flow: User → React → Flask API → OpenAI → Flask → React → User
+- Network topology:
+  * Docker Compose with 2 services (frontend:3000, backend:5000)
+  * Nginx reverse proxy for frontend
+  * Flask with CORS enabled
+- (Include architecture diagram image)
+
+4.3 IMPLEMENTATION DETAILS
+-----------------------------------------------------------------------------
+- Frontend: React.js with CSS, no external UI framework
+- Backend: Flask with flask-cors, python-dotenv, PyJWT, OpenAI SDK
+- Database: SQLite with raw SQL (no ORM)
+- Containerization: Docker Compose, multi-stage builds
+- Authentication: JWT tokens with 24-hour expiration
+- Password security: SHA-256 hashing
+- AI Integration: OpenAI GPT-4 for text, GPT-4o-mini for vision
+
+4.4 SURVEY OF ALTERNATIVE SOLUTIONS (Minimum 3)
+-----------------------------------------------------------------------------
+| Solution         | Pros                                    | Cons                                  |
+|------------------|-----------------------------------------|---------------------------------------|
+| Khan Academy     | Free, comprehensive, trusted brand      | No AI chat, no parent dashboard       |
+| Princeton Review | High quality content, proven results    | Expensive ($1000+), no AI integration |
+| ChatGPT direct   | Powerful AI, free tier available        | No progress tracking, no SAT focus    |
+| Brain Wave (Ours)| AI + progress tracking + parent view    | Prototype only, localhost deployment  |
+
+- Comparison analysis:
+  * Why Brain Wave fills a gap: Combines AI tutoring with progress tracking and parent oversight
+  * Unique value proposition: Affordable, personalized, 24/7 access with family visibility
+
+=============================================================================
+CHAPTER 5: DEVELOPMENT
+Author: [5th Team Member - TBD]
+Target: ~3 pages
+=============================================================================
+
+5.1 SOLUTION OUTPUTS / SCREENSHOTS
+-----------------------------------------------------------------------------
+(NO SOURCE CODE - Screenshots and descriptions only)
+
+- Screenshot 1: Login/Registration Page
+  * Description: Clean login form with student/parent toggle
+  * Key features: Email validation, password requirements, user type selection
+
+- Screenshot 2: Student Chat Interface
+  * Description: Main tutoring interface with message history
+  * Key features: Text input, image upload button (paperclip), subject indicators
+
+- Screenshot 3: Image Upload Flow
+  * Description: Student uploading homework photo
+  * Key features: Preview before send, supported formats, AI analysis response
+
+- Screenshot 4: Student Progress Dashboard
+  * Description: Visual gauges showing performance by subject
+  * Key features: Math/Reading/Grammar percentages, animated progress bars, session count
+
+- Screenshot 5: Parent Dashboard
+  * Description: Parent view of linked student's progress
+  * Key features: Student selector, per-subject breakdown, overall percentage
+
+- Screenshot 6: SAT Practice Questions
+  * Description: Multiple choice question interface
+  * Key features: Question display, answer selection, immediate feedback, explanation
+
+5.2 USER MANUAL
+-----------------------------------------------------------------------------
+
+FOR STUDENTS:
+1. Registration
+   - Go to the registration page
+   - Select "Student" as account type
+   - Enter username, email, and password
+   - Click Register
+
+2. Starting a Session
+   - Log in with your credentials
+   - Click "New Session" to start a tutoring session
+   - Give your session a title (e.g., "Math Practice")
+
+3. Asking Questions
+   - Type your question in the text box
+   - Press Enter or click Send
+   - Wait for the AI tutor's response
+
+4. Uploading Images
+   - Click the paperclip icon next to the text input
+   - Select an image of your homework/problem
+   - Preview appears above the input
+   - Add optional text and click Send
+
+5. Viewing Progress
+   - Click "Progress" in the navigation
+   - View your scores by subject (Math, Reading, Grammar)
+   - See overall percentage and session count
+
+6. Getting Your Student Code (for parents)
+   - Go to Settings or Profile
+   - Find your unique student code
+   - Share this code with your parent
+
+FOR PARENTS:
+1. Registration
+   - Go to the registration page
+   - Select "Parent" as account type
+   - Enter username, email, and password
+   - Click Register
+
+2. Linking to a Student
+   - Log in with your credentials
+   - Go to "Link Student" section
+   - Enter your child's student code
+   - Click Link
+
+3. Viewing Student Progress
+   - Select the linked student from the dropdown
+   - View their progress dashboard
+   - See per-subject breakdown and overall performance
+
+=============================================================================
+CHAPTER 6: EVALUATION AND CONCLUSION
+Author: [Leonel Lourenco]
+Target: ~3 pages
+=============================================================================
+
+6.1 SOLUTION TESTING
+-----------------------------------------------------------------------------
+Purpose
+- Confirm student + parent workflows function end-to-end
+- Ensure progress tracking is accurate and consistent
+- Ensure access control protects student data
+
+Approach (tests + evidence)
+- Automated tests:
+  * pytest fixtures: conftest.py
+  * Integration: test_progress_tracking.py, test_parent_features.py
+  * E2E/deployment: test_deployment_e2e.py, test_simple_deployment.py, test_production_deployment.py
+- Manual evidence:
+  * UI screenshots and demo walkthrough (Chapter 5)
+
+Representative scenarios
+- Student login → practice/questions → progress dashboard updates
+- Parent links student via code → views progress → denied for unlinked students
+- Student uploads homework image → receives AI explanation
+
+Outcomes / limitations
+- Outcomes:
+  * [Summarize what reliably worked]
+  * [Summarize what needed fixes during sprints]
+- Limitations:
+  * No public production deployment (out-of-scope)
+  * No quantitative learning gains collected
+
+6.2 VERIFICATION AND VALIDATION (V&V)
+-----------------------------------------------------------------------------
+Verification (built correctly)
+- Progress calculations match expected totals/percentages
+- Parent endpoints enforce linking/authorization (403 when not linked)
+- API responses and HTTP status codes are consistent
+- Local Docker deployment steps verified through deployment tests
+
+Validation (built the right thing)
+- Interviews indicated:
+  * Students value quick, understandable, 24/7 support
+  * Parents value progress visibility and privacy
+- Key product takeaway:
+  * Future iterations should emphasize progress tracking over chat in the primary UX
+
+Requirements → evidence (quick mapping)
+- AI tutoring + image upload: Chapter 5 screenshots + E2E coverage where applicable
+- Progress tracking: integration tests + dashboard screenshots
+- Parent visibility + access control: parent feature tests + demo evidence
+- Deployment: deployment tests + run documentation
+
+6.3 TEAM CONCLUSIONS
+-----------------------------------------------------------------------------
+Key learnings
+- Technical:
+  * Prompting/guardrails and API constraints matter for reliable AI tutoring
+  * Aggregate-on-write progress tracking simplifies analytics and improves performance
+  * AuthZ boundaries are essential for parent/student privacy (COPPA considerations)
+  * Docker production builds require planned rebuild workflows
+- Process:
+  * Locking UX flows early prevents costly rework
+  * Scrum demos/feedback helped guide revisions
+
+What we would do differently
+- Make progress dashboards the primary focus earlier
+- Define measurable success metrics early (survey + task completion goals)
+- Treat privacy/compliance constraints as first-class requirements from day one
+
+Success summary
+- Delivered:
+  * Working prototype with student + parent roles
+  * Progress tracking dashboards
+  * AI tutoring with image upload
+  * Local Docker deployment
+- Out-of-scope:
+  * Payment processing, mobile app, public production deployment
+- Limitation:
+  * No quantitative learning outcome data collected
+
+Individual reflections (1–2 paragraphs each)
+- Leonel Lourenco: [Write]
+- Basit Ali: [Write]
+- Meekat Hadi: [Write]
+- Raymond Holte: [Write]
+- [5th Team Member]: [Write]
+
+=============================================================================
+REFERENCES
+=============================================================================
+(Use MLA or APA format - cite all external sources)
+
+- OpenAI. "GPT-4 API Documentation." OpenAI Platform, 2024. https://platform.openai.com/docs
+- Flask. "Flask Documentation." Pallets Projects, 2024. https://flask.palletsprojects.com/
+- React. "React Documentation." Meta, 2024. https://react.dev/
+- Docker. "Docker Compose Documentation." Docker Inc., 2024. https://docs.docker.com/compose/
+- College Board. "SAT Suite of Assessments." College Board, 2024. https://collegereadiness.collegeboard.org/sat
+- [Add any other sources used]
+
+=============================================================================
+FORMATTING REMINDERS
+=============================================================================
+- Author name in FOOTER of every page of their chapter
+- ~3 pages per chapter (quality over quantity)
+- Proper spelling and grammar
+- Include diagrams: ERD, architecture, use cases, screenshots
+- No source code in Chapter 5 (screenshots only)
+- Cite all external sources in References section

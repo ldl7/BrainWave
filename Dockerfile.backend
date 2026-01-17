@@ -1,0 +1,44 @@
+# Backend Dockerfile for Brain Wave Flask Application
+FROM python:3.13-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    sqlite3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY app.py .
+COPY migrate_pedagogy.py .
+
+# Create data directory for database persistence
+RUN mkdir -p /app/data
+
+# Create non-root user for security
+RUN useradd --create-home --shell /bin/bash app \
+    && chown -R app:app /app
+USER app
+
+# Expose port
+EXPOSE 5000
+
+# Set environment variables
+ENV FLASK_APP=app.py
+ENV FLASK_ENV=production
+ENV DATABASE=/app/data/chat_app.db
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=15s --start-period=60s --retries=5 \
+    CMD python -c "import requests; requests.get('http://localhost:5000/', timeout=10)" || exit 1
+
+# Run database initialization and migration, then start application
+CMD python -c "import app; app.init_db()" && python migrate_pedagogy.py && python app.py

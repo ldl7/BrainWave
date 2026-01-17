@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Wave - Trifold Brochure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-purple: #764ba2;
+            --primary-blue: #667eea;
+            --dark-text: #1a1a2e;
+            --medium-text: #4a4a6a;
+            --light-text: #6b7280;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --card-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #e5e7eb;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .print-instructions {
+            max-width: 11in;
+            margin: 0 auto 20px;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+            font-size: 14px;
+            color: #92400e;
+        }
+
+        .print-instructions strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #78350f;
+        }
+
+        /* ============================================
+           SIDE ONE - OUTSIDE (Cover, Back Flap, Back)
+           ============================================ */
+        .brochure-side {
+            width: 11in;
+            height: 8.5in;
+            margin: 0 auto 30px;
+            display: flex;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .panel {
+            width: 3.667in;
+            height: 8.5in;
+            padding: 0.4in;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Panel 1: Back Flap (Tagline) - Left when printing outside */
+        .back-flap {
+            background: var(--primary-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-right: 1px dashed rgba(255,255,255,0.2);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-flap::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .back-flap .tagline-text {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .back-flap .tagline-text .line1 {
+            display: block;
+            margin-bottom: 40px;
+        }
+
+        .back-flap .tagline-text .line2 {
+            display: block;
+        }
+
+        .back-flap .back-logo-container {
+            width: 168px;
+            height: 168px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-flap .back-logo-container img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+        }
+
+        .back-flap .brand-name {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Panel 2: Back Panel - Middle when printing outside */
+        .back-panel {
+            background: white;
+            border-right: 1px dashed #d1d5db;
+        }
+
+        .back-panel h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .back-panel h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border-left: 3px solid var(--primary-blue);
+            transition: transform 0.2s ease;
+        }
+
+        .feature-card:nth-child(odd) {
+            border-left-color: var(--primary-purple);
+        }
+
+        .feature-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card h4 .icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-gradient);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .feature-card p {
+            font-size: 11px;
+            color: var(--light-text);
+            line-height: 1.5;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .benefit-item {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .benefit-item .emoji {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .benefit-item span {
+            font-size: 10px;
+            font-weight: 600;
+            color: #166534;
+            display: block;
+        }
+
+        /* Panel 3: Cover - Right when printing outside */
+        .cover-panel {
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .cover-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cover-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -30%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .brain-icon {
+            width: 210px;
+            height: 210px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .brain-icon img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .cover-panel h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-panel .tagline {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 85%;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-panel .divider {
+            width: 60px;
+            height: 3px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 2px;
+            margin: 24px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-panel .project-info {
+            font-size: 11px;
+            font-weight: 500;
+            opacity: 0.8;
+            position: absolute;
+            bottom: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           SIDE TWO - INSIDE (Left, Middle, Right)
+           ============================================ */
+        .inside-panel-left {
+            background: white;
+            border-right: 1px dashed #d1d5db;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-number {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .problem-statement {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ef4444;
+        }
+
+        .problem-statement p {
+            font-size: 12px;
+            color: #991b1b;
+            line-height: 1.6;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card .label {
+            font-size: 10px;
+            color: var(--light-text);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Inside Middle Panel */
+        .inside-panel-middle {
+            background: var(--bg-light);
+            border-right: 1px dashed #d1d5db;
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 16px;
+        }
+
+        .solution-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .solution-card p {
+            font-size: 11px;
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tech-badge {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--primary-purple);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .screenshot-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Inside Right Panel */
+        .inside-panel-right {
+            background: white;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: linear-gradient(to bottom, var(--primary-blue), var(--primary-purple));
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-content h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 11px;
+            color: var(--light-text);
+            line-height: 1.5;
+        }
+
+        .cta-box {
+            background: var(--primary-gradient);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 24px;
+        }
+
+        .cta-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cta-box p {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-bottom: 14px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary-purple);
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Page Labels */
+        .page-label {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            max-width: 11in;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .print-instructions,
+            .page-label {
+                display: none;
+            }
+
+            .brochure-side {
+                box-shadow: none;
+                margin: 0;
+                page-break-after: always;
+                border-radius: 0;
+            }
+
+            .brochure-side:last-child {
+                page-break-after: auto;
+            }
+        }
+
+        @page {
+            size: 11in 8.5in landscape;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="print-instructions">
+        <strong>🖨️ Printing Instructions:</strong>
+        Print this page in <strong>Landscape orientation</strong> on 8.5" × 11" paper. Print both sides (flip on long edge). 
+        Fold into thirds with the cover panel facing out. For best results, use cardstock or glossy paper.
+    </div>
+
+    <!-- ============================================
+         SIDE ONE - OUTSIDE (Print First)
+         Order: Back Flap | Back Panel | Cover
+         ============================================ -->
+    <div class="page-label">📄 SIDE ONE (Outside) — Print this side first</div>
+    <div class="brochure-side">
+        <!-- Back Panel (Features & Benefits) - Now on LEFT -->
+        <div class="panel back-panel">
+            <h2>Key Features</h2>
+            
+            <div class="feature-card">
+                <h4><span class="icon">🤖</span> AI-Powered Tutoring</h4>
+                <p>Intelligent responses tailored to each student's learning level and style.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4><span class="icon">📊</span> Progress Tracking</h4>
+                <p>Real-time analytics and visual dashboards for parents and educators.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4><span class="icon">🖼️</span> Image Recognition</h4>
+                <p>Upload homework photos for instant AI-powered explanations and help.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h4><span class="icon">👨‍👩‍👧</span> Parent Dashboard</h4>
+                <p>Monitor multiple children's progress with comprehensive oversight tools.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="emoji">📈</div>
+                    <span>Better Grades</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="emoji">⏰</div>
+                    <span>24/7 Access</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="emoji">🎯</div>
+                    <span>Personalized</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="emoji">💡</div>
+                    <span>Engaging</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Flap (Call to Action) - Now in CENTER -->
+        <div class="panel back-flap">
+            <div class="tagline-text">
+                <span class="line1">Learn Your Way</span>
+                <span class="line2">Ride The Wave</span>
+            </div>
+            
+            <div class="back-logo-container">
+                <img src="file:///c:/Users/leone/OneDrive/Desktop/2025_Capstone/2025_capstone/frontend/src/bw_logo.png" alt="Brain Wave Logo">
+            </div>
+            
+            <div class="brand-name">Brain Wave</div>
+        </div>
+
+        <!-- Cover Panel -->
+        <div class="panel cover-panel">
+            <div class="brain-icon">
+                <img src="file:///c:/Users/leone/OneDrive/Desktop/2025_Capstone/2025_capstone/frontend/src/bw_logo.png" alt="Brain Wave Logo">
+            </div>
+            <h1>Brain Wave</h1>
+            <div class="divider"></div>
+            <p class="tagline">Transforming Education Through AI-Powered Personalized Learning</p>
+            <p class="project-info">2025 Capstone Project</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SIDE TWO - INSIDE (Print Second)
+         Order: The Challenge | Our Solution | How It Works
+         ============================================ -->
+    <div class="page-label">📄 SIDE TWO (Inside) — Print on the back of Side One</div>
+    <div class="brochure-side">
+        <!-- Inside Left: The Challenge -->
+        <div class="panel inside-panel-left">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2>The Challenge</h2>
+            </div>
+            
+            <div class="problem-statement">
+                <p><strong>Traditional education often fails to meet individual student needs.</strong> One-size-fits-all approaches leave many students struggling while others aren't challenged enough.</p>
+            </div>
+            
+            <p style="font-size: 12px; color: var(--medium-text); margin-bottom: 16px;">
+                Parents lack visibility into their children's learning progress, and students don't have access to help when they need it most—outside of school hours.
+            </p>
+            
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="number">65%</div>
+                    <div class="label">Students need extra help outside class</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">78%</div>
+                    <div class="label">Parents want more learning visibility</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">24/7</div>
+                    <div class="label">Learning doesn't stop at 3pm</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">1:1</div>
+                    <div class="label">Personalized attention needed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inside Middle: Our Solution -->
+        <div class="panel inside-panel-middle">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2>Our Solution</h2>
+            </div>
+            
+            <div class="solution-card">
+                <h3>🧠 Brain Wave Platform</h3>
+                <p>An AI-powered educational platform that provides personalized tutoring, real-time progress tracking, and seamless parent-student connectivity.</p>
+            </div>
+            
+            <div class="solution-card">
+                <h3>🎯 What Makes Us Different</h3>
+                <p>Unlike generic tutoring apps, Brain Wave adapts to each student's unique learning style, provides visual progress insights, and keeps parents informed every step of the way.</p>
+            </div>
+            
+            <div class="tech-stack">
+                <span class="tech-badge">React.js</span>
+                <span class="tech-badge">Python/Flask</span>
+                <span class="tech-badge">OpenAI GPT-4</span>
+                <span class="tech-badge">Docker</span>
+                <span class="tech-badge">PostgreSQL</span>
+            </div>
+            
+            <div class="screenshot-container">
+                <img src="file:///c:/Users/leone/OneDrive/Desktop/2025_Capstone/2025_capstone/Capture.PNG" alt="Brain Wave App Screenshot">
+            </div>
+        </div>
+
+        <!-- Inside Right: How It Works -->
+        <div class="panel inside-panel-right">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2>How It Works</h2>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Create Your Account</h4>
+                    <p>Sign up as a student or parent. Parents can link to their children's accounts for oversight.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Ask Questions Anytime</h4>
+                    <p>Students interact with our AI tutor through text or by uploading homework images.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Get Personalized Help</h4>
+                    <p>Receive tailored explanations that match your learning level and style.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Track Progress</h4>
+                    <p>View detailed analytics and celebrate improvements together.</p>
+                </div>
+            </div>
+            
+            <div class="cta-box">
+                <h3>Ready to Transform Learning?</h3>
+                <p>Experience the future of personalized education today.</p>
+                <a href="#" class="cta-button">Try Brain Wave →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
